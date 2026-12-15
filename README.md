@@ -20,6 +20,8 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
 - **Keeps your session.** Cookies, referrer and headers your browser used are sent along, so logged-in and hotlink-protected downloads work.
 - **Recovers by itself.** Dropped connections are retried, failed downloads resume, and the engine restarts if it ever stops.
 - **Verify your files.** Paste a SHA-256, SHA-512, SHA-1 or MD5 when you start a download and Volt checks it when it finishes. A Verify button on finished downloads hashes any file.
+- **Updates itself.** Volt checks this repository for new releases and installs them with one click. Updates are signed, so a fake one is rejected.
+- **Schedule.** Only download at chosen hours (overnight, say), and sleep or shut down the PC when everything is finished.
 - **Finds your best setting.** *Settings → Find my fastest setting* tests 16, 32 and 64 connections on your own internet and picks the best.
 - **Looks good.** Live speed graph, a piece map, sorting into category folders, tray icon, MB/s or Mbps.
 
@@ -31,7 +33,7 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
 
 ## Install
 
-1. Download **Volt-Setup-x.y.z.exe** from the [latest release](../../releases/latest).
+1. Download **Volt_x.y.z_x64-setup.exe** from the [latest release](../../releases/latest).
 2. Run it. Windows may say "unknown publisher" because Volt isn't code-signed yet: choose **More info → Run anyway**.
 3. Connect your browser: Volt's first-run guide has a **Pick your browser** step. It opens the extensions page and copies the folder path for you. In the browser turn on **Developer mode**, click **Load unpacked** and paste the path. Volt shows "Connected" when it's done. Works with Chrome, Edge, Brave and other Chromium browsers.
 
