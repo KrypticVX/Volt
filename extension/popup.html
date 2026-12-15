@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css">
+<style>
+body{width:330px;padding:16px}
+header{justify-content:space-between}header>span{display:flex;align-items:center;gap:10px}
+#state{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--dim);padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#08110f}
+#state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dim)}
+#state.on{color:#b9ffd9;border-color:#22ff8844}#state.on::before{background:var(--accent);animation:ping 2s infinite}
+#state.off{color:#ffb3be}#state.off::before{background:var(--bad)}
+@keyframes ping{0%{box-shadow:0 0 0 0 #22ff8899}70%,100%{box-shadow:0 0 0 7px #22ff8800}}
+.card{background:linear-gradient(180deg,var(--card),#08110f);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:12px;animation:in .4s .05s ease-out both}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0}
+.set+.set{border-top:1px solid var(--line)}
+.set input[type=checkbox]{appearance:none;flex:none;width:36px;height:21px;padding:0;border-radius:21px;background:#12261e;border-color:var(--line2);position:relative;cursor:pointer}
+.set input[type=checkbox]::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#8fb3a2;top:2px;left:2px;transition:left .18s cubic-bezier(.3,1.4,.5,1),background .18s}
+.set input[type=checkbox]:checked{background:#12452a;border-color:var(--accent)}.set input[type=checkbox]:checked::after{left:17px;background:var(--accent);box-shadow:0 0 8px #22ff88}
+.set select{padding:4px 26px 4px 9px}
+.dl{padding:10px 0;animation:in .3s both}.dl+.dl{border-top:1px solid var(--line)}
+.dl div{display:flex;gap:8px;align-items:center}.dl b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl button{padding:2px 10px;font-size:11px}
+.bar{height:5px;border-radius:3px;background:#0f1f19;margin:7px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#00d9b0,var(--accent));transition:width .6s;box-shadow:0 0 8px #22ff8888}
+#manual input{width:100%;margin-top:4px}
+.vh{padding:10px 0 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.vd{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);animation:in .3s both}
+.vd b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#03140c;background:var(--accent);border-radius:6px;padding:3px 6px}
+.vd span{flex:1;color:#cfeadf;font-weight:600}.vd button{padding:4px 12px;font-size:12px}
+</style></head><body>
+<header><span><img src="icons/48.png" alt="">Volt</span><span id="state" role="status">Checking</span></header>
+<div class="card" id="vids" hidden><div class="vh">Videos on this page</div></div>
+<div class="card" id="list" hidden></div>
+<div class="card">
+  <label class="set">Catch downloads<input type="checkbox" id="capture"></label>
+  <label class="set">Ask before downloading<input type="checkbox" id="ask"></label>
+  <label class="set">Sort into category folders<input type="checkbox" id="sort"></label>
+  <label class="set">Catch files<select id="minMB"><option value="0">Any size</option><option value="1">Over 1 MB</option><option value="5">Over 5 MB</option><option value="20">Over 20 MB</option><option value="100">Over 100 MB</option></select></label>
+</div>
+<div class="card" id="manual" hidden><label class="set" style="display:block">Volt did not pair by itself. Open Volt once, then reopen this.<input type="password" id="key" placeholder="Key (optional)"></label></div>
+<script src="lib.js"></script><script src="popup.js"></script>
+</body></html>

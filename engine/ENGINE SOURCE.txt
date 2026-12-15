@@ -1,0 +1,27 @@
+VoltCore is a modified version of aria2 1.37.0 by Tatsuhiro Tsujikawa and contributors.
+It is licensed under GPL v2 (see ENGINE LICENSE.txt). It also contains c-ares 1.19.1 (MIT, see c-ares LICENSE.txt).
+
+Changes:
+  2026-12-05  max-connection-per-server limit raised from 16 to 64.
+  2026-12-12  socket receive buffer raised from 16 KiB to 256 KiB (src/SocketRecvBuffer.h): fewer system calls
+              per megabyte, in local tests about 3x less CPU work per downloaded byte.
+  2026-12-12  built with c-ares (asynchronous DNS), so a slow name lookup no longer freezes the engine.
+  2026-12-13  dynamic segmentation (src/DefaultPieceStorage.cc, src/SinkStreamFilter.cc, src/Piece.h): when no unclaimed
+              piece is left, an idle connection helps finish the piece that has the most data still missing, so one
+              slow or stalled connection can no longer hold up the end of a download. At most two connections share
+              a piece, and those writes bypass the write cache. In local tests with stalling servers the last 1% went
+              from about 12 seconds to under 1 second, and the files were byte-identical.
+Full source of this build: VoltCore source.tar.xz
+
+Build (mingw-w64), c-ares 1.19.1 built first with --enable-static --disable-shared:
+    ./configure --host=x86_64-w64-mingw32 --disable-nls --without-gnutls --without-openssl \
+      --without-libxml2 --without-libexpat --without-sqlite3 --with-libcares \
+      --without-libssh2 --without-libgmp --without-libnettle --without-libgcrypt ARIA2_STATIC=yes \
+      CPPFLAGS="-DCARES_STATICLIB -I<c-ares>/include" LDFLAGS="-L<c-ares>/lib"
+    make
+    (src/aria2c.exe is VoltCore.exe, stripped)
+
+If you share VoltCore, share this note, the license and the source with it.
+
+aria2c.exe is the unmodified official aria2 1.37.0 build, used only if VoltCore cannot run.
+https://github.com/aria2/aria2/releases/tag/release-1.37.0
