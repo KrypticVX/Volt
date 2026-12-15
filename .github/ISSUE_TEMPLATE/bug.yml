@@ -1,0 +1,15 @@
+name: Bug report
+description: Something in Volt doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: { label: Volt version, placeholder: "5.9.0" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What did you expect and what did you see? }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Logs, description: "Paste the end of %APPDATA%\\Volt\\volt.log and engine.log" }
