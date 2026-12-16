@@ -1,0 +1,21 @@
+ffmpeg.exe (inside Volt's engine folder)
+
+This is FFmpeg 7.1.1, built unmodified and trimmed down to what Volt needs: wrapping the pieces of a
+streaming video (HLS) into one .mp4 file without re-encoding. Volt starts it as a separate program
+(ffmpeg.exe -i ... -c copy ...). It is not linked into Volt.
+
+License: GNU LGPL version 2.1 or later. The license text is in "FFmpeg LICENSE.txt".
+Source code (exact version): https://github.com/FFmpeg/FFmpeg/tree/n7.1.1  (tag n7.1.1)
+If that link ever stops working, write to the Volt page on GitHub and the source will be sent to you.
+
+Build (mingw-w64, cross compiled on Linux), no patches:
+    ./configure --target-os=mingw32 --arch=x86_64 --cross-prefix=x86_64-w64-mingw32- --enable-cross-compile \
+      --disable-everything --disable-autodetect --disable-network --disable-doc --disable-debug --enable-small \
+      --disable-ffplay --disable-ffprobe --disable-avdevice --disable-swscale --disable-postproc --disable-swresample \
+      --enable-protocol=file,pipe --enable-demuxer=mpegts,mov,aac,mp3,h264,hevc,ac3,eac3,matroska,webm_dash_manifest \
+      --enable-muxer=mp4,mov --enable-parser=h264,hevc,aac,aac_latm,ac3,mpegaudio,mpeg4video,av1,vp9,opus \
+      --enable-bsf=aac_adtstoasc,h264_mp4toannexb,hevc_mp4toannexb,extract_extradata,vp9_superframe,null \
+      --enable-decoder=aac,aac_latm,h264,hevc,ac3,eac3,mp3,mp3float,mpeg4,vp9,av1 \
+      --enable-filter=null,anull --extra-ldflags=-static --extra-cflags=-Os
+    make
+    (ffmpeg.exe, stripped)

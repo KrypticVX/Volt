@@ -16,7 +16,8 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
 
 - **Fast on purpose.** VoltCore, the download engine, opens up to **64 connections** per file and has **dynamic segmentation**: when a connection goes quiet near the end of a download, idle connections help finish its piece, so the last 1% doesn't drag.
 - **Catches downloads from your browser.** Click a link and Volt's window opens before the browser starts its own copy. The extension pairs with the app by itself, no keys to copy.
-- **Video grabber.** A small Download button appears over videos that play a plain file (not streaming playlists), and the extension lists videos found on the page.
+- **Video grabber.** A small Download button appears over videos on the page. Plain video files and **streaming videos (.m3u8)** both work: Volt downloads the pieces in parallel, unlocks encrypted ones, and saves one `.mp4` file. You choose the quality in the start dialog.
+- **Torrents.** Open `.torrent` files and magnet links (drag a file in, use *Torrent file...*, or click a magnet link in your browser). Pick whether Volt shares back after the download in Settings.
 - **Keeps your session.** Cookies, referrer and headers your browser used are sent along, so logged-in and hotlink-protected downloads work.
 - **Recovers by itself.** Dropped connections are retried, failed downloads resume, and the engine restarts if it ever stops.
 - **Verify your files.** Paste a SHA-256, SHA-512, SHA-1 or MD5 when you start a download and Volt checks it when it finishes. A Verify button on finished downloads hashes any file.
@@ -42,7 +43,7 @@ Windows 10 or 11, 64-bit. Volt uses WebView2, which is already part of Windows 1
 ## Good to know
 
 - Volt can repeat plain downloads (GET requests). Files a site generates on the fly after a form submit, or one-time links, stay with your browser.
-- Streaming playlists (`.m3u8` / `.mpd`) aren't supported yet.
+- Streaming videos: only normal `.m3u8` (HLS) videos that have an end. Live streams, DASH (`.mpd`) and protected (DRM) videos are not supported.
 - There is no telemetry. Volt talks only to the sites you download from.
 
 ## What's in this repository
@@ -50,7 +51,7 @@ Windows 10 or 11, 64-bit. Volt uses WebView2, which is already part of Windows 1
 | Folder | What it is |
 |---|---|
 | `extension/` | The browser extension (open source) |
-| `engine/` | Source code and licences of **VoltCore**, Volt's download engine |
+| `engine/` | Source code and licences of **VoltCore**, Volt's download engine, and the notice for the small **FFmpeg** Volt uses to make `.mp4` files |
 | `assets/` | Images used by this page |
 
 VoltCore is a modified build of [aria2](https://aria2.github.io/) 1.37.0 and is licensed under the **GNU GPL v2**. The changes (64 connections, bigger socket buffer, async DNS via c-ares, dynamic segmentation) are listed in [`engine/ENGINE SOURCE.txt`](engine/ENGINE%20SOURCE.txt) and the full source is in `engine/VoltCore source.tar.xz`.

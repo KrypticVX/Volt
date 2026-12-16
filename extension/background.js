@@ -69,6 +69,7 @@ resumeAsks();
 // What Volt should send with the request: the headers the browser really used, when we saw them.
 function optionsFor(job) {
   const o = { 'user-agent': navigator.userAgent };
+  if (job.filename && isStream(job.url)) o.out = job.filename;
   if (job.referrer) o.referer = job.referrer;
   if (job.headers?.length) o.header = job.headers;
   return o;
@@ -94,7 +95,9 @@ chrome.downloads.onCreated.addListener(async item => {
   const { capture, ask: askFirst, minMB, conns } = await settings();
   const url = item.finalUrl || item.url;
   if (!capture || item.incognito || item.byExtensionId || item.state !== 'in_progress') return;
-  if (!/^https?:/i.test(url) || !(item.totalBytes > 0) || item.totalBytes < minMB * 1048576) return;
+  const torrent = /\.torrent([?#]|$)/i.test(url) || item.mime === 'application/x-bittorrent';   // small, but always Volt's job
+  if (!/^https?:/i.test(url)) return;
+  if (!torrent && (!(item.totalBytes > 0) || item.totalBytes < minMB * 1048576)) return;
   // Volt can only repeat plain GET requests. A form post or a file made by the site stays with the browser.
   const seen = captured(item.finalUrl, item.url);
   if (seen && seen.method !== 'GET') return;
@@ -145,12 +148,13 @@ async function takeClick(url, referrer) {
   if (!capture) return false;
   try { await rpc('getVersion'); } catch { return false; }           // Volt is closed: the browser does it
   let size = 0;
-  try {
+  const magnet = /^magnet:/i.test(url), torrent = /\.torrent([?#]|$)/i.test(url);
+  if (!magnet) try {
     const r = await fetch(url, { method: 'HEAD', credentials: 'include', signal: AbortSignal.timeout(2500) });
     if (/text\/html/i.test(r.headers.get('content-type') || '')) return false;   // a web page, not a file
     size = Number(r.headers.get('content-length')) || 0;
   } catch {}
-  if (size > 0 && size < minMB * 1048576) return false;
+  if (!torrent && !magnet && !isStream(url) && size > 0 && size < minMB * 1048576) return false;
   const seen = captured(url);
   const job = { url, referrer: seen?.referer || referrer || '', size, headers: seen?.method === 'GET' ? seen.headers : undefined };
   if (askFirst) await ask(job);

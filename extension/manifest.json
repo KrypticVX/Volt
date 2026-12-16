@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Volt Download Manager",
-  "version": "5.7",
+  "version": "5.10",
   "description": "Send browser downloads to the Volt app on your PC. Connects by itself. Needs the Volt app.",
   "permissions": [
     "alarms",

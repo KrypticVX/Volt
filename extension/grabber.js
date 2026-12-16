@@ -17,6 +17,7 @@
   .menu b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#03140c;background:#22ff88;border-radius:6px;padding:3px 6px}
   .menu span{color:#9dc2b2;font-weight:500}.msg{color:#ffb3be}.ok{color:#b9ffd9}`;
 
+  const dur = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') };
   const fmt = n => { const u = ['B', 'KB', 'MB', 'GB']; let i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++ } return n.toFixed(i > 1 ? 1 : 0) + ' ' + u[i] };
 
   function build() {
@@ -64,7 +65,7 @@
     items = list || [];
     if (!items.length || dismissed) return show(false);
     if (!pill) build();
-    menu.replaceChildren(...items.map(it => { const d = document.createElement('div'); d.innerHTML = `<b></b><span></span>`; d.querySelector('b').textContent = it.ext; d.querySelector('span').textContent = fmt(it.size) + (it.audio ? ' · audio' : ''); d.onclick = () => send(it); return d }));
+    menu.replaceChildren(...items.map(it => { const d = document.createElement('div'); d.innerHTML = `<b></b><span></span>`; d.querySelector('b').textContent = it.ext; d.querySelector('span').textContent = (it.stream ? 'Stream' + (it.dur ? ' · ' + dur(it.dur) : '') : fmt(it.size)) + (it.audio ? ' · audio' : ''); d.onclick = () => send(it); return d }));
     label({ text: items.length > 1 ? `Download (${items.length})` : 'Download' });
     show(true);
   }

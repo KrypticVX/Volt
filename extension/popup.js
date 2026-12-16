@@ -48,7 +48,7 @@ $('key').oninput = () => chrome.storage.local.set({ key: $('key').value.trim() }
     for (const it of r.items) {
       const d = document.createElement('div'); d.className = 'vd';
       d.innerHTML = '<b></b><span></span><button>Download</button>';
-      d.querySelector('b').textContent = it.ext; d.querySelector('span').textContent = size(it.size) + (it.audio ? ' · audio' : '');
+      d.querySelector('b').textContent = it.ext; d.querySelector('span').textContent = it.stream ? 'Stream' + (it.dur ? ' · ' + Math.floor(it.dur / 60) + ' min' : '') : size(it.size) + (it.audio ? ' · audio' : '');
       d.querySelector('button').onclick = async e => {
         e.target.textContent = '…';
         const a = await chrome.runtime.sendMessage({ type: 'volt-grab', tabId: tab.id, url: it.url });

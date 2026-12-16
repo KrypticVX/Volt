@@ -77,7 +77,17 @@ async function probe(url, options) {
 }
 
 // Add to Volt, stepping the connection count down if the engine allows fewer.
+// streaming videos (.m3u8) are handled by Volt itself, not by the engine's own address list
+const isStream = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && /\.m3u8$/i.test(x.pathname) } catch { return false } };
+async function addStream(url, options) {
+  const o = await withCookies(url, options);
+  const r = await fetch(PAIR + '/hls', { method: 'POST', signal: AbortSignal.timeout(10000),
+    body: JSON.stringify({ url, headers: o.header || [], referer: o.referer || '', ua: o['user-agent'] || '', out: o.out || '' }) }).then(r => r.json());
+  if (!r.gid) throw new Error(r.error || 'Volt could not start this stream');
+  return r.gid;
+}
 async function addDownload(url, options, conns) {
+  if (isStream(url)) return addStream(url, options);
   for (let n = conns; ; n = Math.floor(n / 2)) {
     try { return await rpc('addUri', [url], { ...(await withCookies(url, options)), 'max-connection-per-server': String(n), split: String(n) }); }
     catch (e) { if (n <= 16 || !/max-connection-per-server/.test(e.message)) throw e; }

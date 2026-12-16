@@ -19,6 +19,7 @@
   }
   function wanted(a) {
     let u; try { u = new URL(a.href, location.href) } catch { return null }
+    if (u.protocol === 'magnet:') return a.href;             // torrents: Volt opens its own window for them
     if (!/^https?:$/.test(u.protocol)) return null;
     if (a.hasAttribute('download') || FILE.test(u.pathname)) return u.href;
     return null;

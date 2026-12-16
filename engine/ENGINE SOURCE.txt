@@ -25,3 +25,5 @@ If you share VoltCore, share this note, the license and the source with it.
 
 aria2c.exe is the unmodified official aria2 1.37.0 build, used only if VoltCore cannot run.
 https://github.com/aria2/aria2/releases/tag/release-1.37.0
+
+ffmpeg.exe is a separate program, see "FFMPEG SOURCE.txt".

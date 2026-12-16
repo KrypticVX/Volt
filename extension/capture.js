@@ -36,8 +36,37 @@ const MEDIA_EXT = /\.(mp4|m4v|webm|mkv|mov|avi|flv|mp3|m4a|aac|flac|ogg|opus|wav
 const EXT_OF = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/x-matroska': 'mkv', 'video/quicktime': 'mov', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/aac': 'aac', 'audio/ogg': 'ogg', 'audio/flac': 'flac', 'audio/wav': 'wav', 'audio/webm': 'webm' };
 const mediaByTab = new Map();           // tabId -> Map(url -> item)
 const MIN_MEDIA = 512 * 1024;
+const addMedia = async (tabId, item) => {
+  await getMedia(tabId);
+  let list = mediaByTab.get(tabId); if (!list) mediaByTab.set(tabId, list = new Map());
+  const had = list.has(item.url);
+  list.delete(item.url); list.set(item.url, item);
+  while (list.size > 8) list.delete(list.keys().next().value);
+  persistMedia(tabId);
+  if (!had) announce(tabId);
+};
+// Streaming videos (.m3u8): the page's master playlist, not the many small playlists it points to.
+const seenStreams = new Set();
+async function detectStream(rec) {
+  if (seenStreams.has(rec.tabId + rec.url)) return;
+  seenStreams.add(rec.tabId + rec.url); if (seenStreams.size > 200) seenStreams.delete(seenStreams.values().next().value);
+  let text = '';
+  try { const r = await fetch(rec.url, { credentials: 'include', signal: AbortSignal.timeout(4000) }); text = (await r.text()).slice(0, 400000); } catch { return; }
+  if (!text.trimStart().startsWith('#EXTM3U')) return;
+  const master = /#EXT-X-STREAM-INF/.test(text);
+  if (!master && !/#EXTINF/.test(text)) return;
+  if (!master && !/#EXT-X-ENDLIST/.test(text) && !/PLAYLIST-TYPE:VOD/.test(text)) return;                    // live
+  if (/#EXT-X-(SESSION-)?KEY:[^\n]*METHOD=(?!NONE|AES-128)/.test(text) || /KEYFORMAT="(?!identity)/.test(text)) return;    // protected (DRM)
+  const list = await getMedia(rec.tabId);
+  if (!master && list.some(i => i.stream && i.master)) return;                          // a piece of a stream we already list
+  if (master) for (const i of list) if (i.stream && !i.master) mediaByTab.get(rec.tabId)?.delete(i.url);
+  const dur = [...text.matchAll(/#EXTINF:([\d.]+)/g)].reduce((a, m) => a + Number(m[1]), 0);
+  await addMedia(rec.tabId, { url: rec.url, size: 0, type: 'application/vnd.apple.mpegurl', ext: 'mp4', stream: true, master, dur: Math.round(dur),
+    audio: false, headers: rec.headers, referer: rec.referer, t: Date.now() });
+}
 async function detectMedia(rec) {
   if (rec.tabId < 0 || rec.method !== 'GET' || (rec.status !== 200 && rec.status !== 206)) return;
+  if (/\.m3u8([?#]|$)/i.test(rec.url.split('?')[0] + (rec.url.includes('#') ? '#' : '')) || /mpegurl/i.test(rec.ctype || '')) return detectStream(rec);
   if (/[?&](range|bytestart|byte_start|sq|segment)=\d/i.test(rec.url) || /\.(m3u8|mpd|ts|m4s)(?:[?#]|$)/i.test(rec.url)) return;   // pieces of a stream, not a file
   if (rec.range && !/^bytes=\d+-$/.test(rec.range)) return;
   const ct = (rec.ctype || '').split(';')[0].trim().toLowerCase();
@@ -49,15 +78,9 @@ async function detectMedia(rec) {
   const m = MEDIA_EXT.exec(rec.url);
   const item = { url: rec.url, size: total, type: ct, ext: EXT_OF[ct] || (m ? m[1].toLowerCase() : 'mp4'), audio: ct.startsWith('audio/'),
     headers: rec.headers, referer: rec.referer, t: Date.now() };
-  await getMedia(rec.tabId);
-  let list = mediaByTab.get(rec.tabId); if (!list) mediaByTab.set(rec.tabId, list = new Map());
-  const had = list.has(item.url);
-  list.delete(item.url); list.set(item.url, item);
-  while (list.size > 8) list.delete(list.keys().next().value);
-  persistMedia(rec.tabId);
-  if (!had) announce(rec.tabId);
+  await addMedia(rec.tabId, item);
 }
-const brief = list => [...list.values()].reverse().map(i => ({ url: i.url, size: i.size, ext: i.ext, audio: i.audio }));
+const brief = list => [...list.values()].reverse().map(i => ({ url: i.url, size: i.size, ext: i.ext, audio: i.audio, stream: !!i.stream, dur: i.dur || 0 }));
 function announce(tabId) {
   const list = mediaByTab.get(tabId); const n = list ? list.size : 0;
   chrome.action.setBadgeBackgroundColor({ tabId, color: '#22ff88' }).catch(() => {});
