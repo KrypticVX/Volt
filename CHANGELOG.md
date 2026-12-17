@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.11.0
+- Faster torrents and magnet links: public trackers added automatically (refreshed every few days), more peers, a saved DHT table so magnets start quicker
+- Magnet links show 'Getting torrent info' with the real name instead of [METADATA]
+- A torrent whose files are already in the folder is now checked and finished instead of failing with 'control file does not exist'
+- Errors are explained in plain words (expired link, sign-in needed, disk full, and more)
+- Library updates
+
+## 5.10.1
+- Fixed: the progress window of a torrent (or magnet) download stayed at 0% after the download had started
+
 ## 5.10
 - Torrents: `.torrent` files and magnet links, with an option to share back
 - Streaming videos (.m3u8) saved as one .mp4, with a quality list
