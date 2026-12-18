@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt: a free, fast download manager for Windows</title>
+<meta name="description" content="Volt is a free download manager for Windows. Up to 64 connections per file, torrents, streaming videos, and a browser extension that connects by itself.">
+<meta name="theme-color" content="#04080a">
+<meta property="og:title" content="Volt: a free, fast download manager for Windows">
+<meta property="og:description" content="Up to 64 connections per file, torrents, streaming videos, and a browser extension that connects by itself.">
+<meta property="og:image" content="https://krypticvx.github.io/Volt/assets/main.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Volt home">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><use href="#vbolt"/></svg>Volt
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a>
+      <a class="keep" href="https://github.com/KrypticVX/Volt">GitHub</a>
+    </nav>
+    <a class="btn go dl" href="https://github.com/KrypticVX/Volt/releases/latest">Download</a>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dffc0"/><stop offset="1" stop-color="#00e676"/></linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22ff88"/><stop offset="1" stop-color="#00d9b0" stop-opacity="0"/></linearGradient>
+    <symbol id="vbolt" viewBox="0 0 128 128"><path d="M70 10 32 66h23l-9 18-13-1 32 33 32-33-23 1 23-43H73l13-25z" fill="url(#bg1)"/></symbol>
+  </defs>
+</svg>
+
+<main id="main">
+<div class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="pill rv"><i></i><span id="ver">Free for Windows 10 and 11</span></span>
+      <h1 class="rv" style="--d:70ms">Download <em>everything.</em><br>Faster.</h1>
+      <p class="lead rv" style="--d:140ms">Volt splits every file into up to 64 connections, catches downloads straight from your browser, and handles torrents and streaming videos too. Free, with no ads and no tracking.</p>
+      <div class="cta rv" style="--d:210ms">
+        <a class="btn go dl" id="dl" href="https://github.com/KrypticVX/Volt/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Download for Windows</a>
+        <a class="btn" href="https://github.com/KrypticVX/Volt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>View on GitHub</a>
+      </div>
+      <p class="fine rv" style="--d:260ms">Windows 10 or 11, 64-bit · <b>Free</b> · Works with Chrome, Edge, Brave and other Chromium browsers</p>
+    </div>
+
+    <div class="stage rv" style="--d:120ms">
+      <svg class="orbit" viewBox="0 0 360 360" aria-hidden="true">
+        <g class="r1" id="dots"></g>
+        <circle class="r2" cx="180" cy="180" r="122" fill="none" stroke="#22ff88" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="2 11" stroke-linecap="round"/>
+        <circle class="r3" cx="180" cy="180" r="92" fill="none" stroke="url(#arc)" stroke-width="3" stroke-dasharray="150 430" stroke-linecap="round"/>
+        <circle cx="180" cy="180" r="66" fill="none" stroke="#22ff88" stroke-opacity=".12" stroke-width="1"/>
+      </svg>
+      <button class="bolt" id="bolt" aria-label="Spin the Volt logo" type="button"><svg viewBox="0 0 128 128"><use href="#vbolt"/></svg></button>
+      <span class="hint">64 connections, one file · click the bolt</span>
+    </div>
+  </div>
+
+  <div class="showcase rv" id="showcase">
+    <div class="win" id="win">
+      <div class="bar"><i></i><i></i><i></i><span>Volt</span></div>
+      <img src="assets/main.png" width="1160" height="760" alt="The Volt window with several downloads running at once, showing live speeds and progress" fetchpriority="high">
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat rv"><b><span data-count="64">64</span></b><span>connections per file</span></div>
+    <div class="stat rv" style="--d:70ms"><b>0</b><span>ads, accounts or tracking</span></div>
+    <div class="stat rv" style="--d:140ms"><b>3-in-1</b><span>files, torrents, streaming video</span></div>
+    <div class="stat rv" style="--d:210ms"><b>Free</b><span>and the browser extension is open source</span></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">How it works</p><h2>Split the file. Pull it in parallel.</h2>
+  <p class="sub">A normal download uses one connection. Volt opens many at once, each fetching a different piece, so the whole file arrives sooner. Slide to see the idea.</p></div>
+  <div class="demo rv" id="demo">
+    <div class="top">
+      <label for="n">Connections <input type="range" id="n" min="1" max="64" value="16" aria-describedby="demoNote"> <output id="nOut" for="n">16</output></label>
+      <div class="timer" aria-live="off"><b id="sec">0.0</b>simulated seconds</div>
+      <button class="btn" id="replay" type="button">Replay</button>
+    </div>
+    <div class="grid64" id="grid" role="img" aria-label="A file split into 128 pieces being downloaded by the chosen number of connections"></div>
+    <p class="note" id="demoNote">A simplified illustration of splitting. Real speed depends on your internet and on the website, which may limit how many connections it allows.</p>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Features</p><h2>Everything you expect, and a few things you don't.</h2>
+  <p class="sub">Built to replace the download manager you were using, without the nagging.</p></div>
+  <div class="cards" id="cards">
+    <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Up to 64 connections</h3><p>VoltCore, the download engine, splits files across up to 64 connections. When one slows near the end, the others step in so the last 1% doesn't drag.</p></article>
+    <article class="card rv" style="--d:60ms"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Catches downloads in your browser</h3><p>Click a link and Volt opens first. The extension pairs with the app by itself, and sends your cookies and headers along so logged-in downloads work.</p></article>
+    <article class="card rv" style="--d:120ms"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></div><h3>Streaming videos</h3><p>A Download button appears over videos. Volt grabs normal streams (.m3u8), unlocks encrypted pieces and saves one .mp4, in the quality you pick. Closed Volt halfway? It resumes.</p></article>
+    <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></svg></div><h3>Torrents and magnet links</h3><p>Open .torrent files and magnets, then tick only the files you want. Public trackers are added automatically so magnets find peers faster.</p></article>
+    <article class="card rv" style="--d:60ms"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M8 20h8"/></svg></div><h3>Select many, right-click anything</h3><p>Ctrl-click or Shift-click to pick several downloads, then pause, resume, copy or remove them together. The right-click menu even has a speed limit for just one download.</p></article>
+    <article class="card rv" style="--d:120ms"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></div><h3>Recovers by itself</h3><p>Dropped connections retry, failed downloads resume, and the engine restarts if it stops. Errors are explained in plain words, not codes.</p></article>
+    <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verify your files</h3><p>Paste a SHA-256, SHA-512, SHA-1 or MD5 and Volt checks the file when it finishes. A Verify button can hash any finished download.</p></article>
+    <article class="card rv" style="--d:60ms"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Schedule and shut down</h3><p>Only download at night, say, and let the PC sleep or shut down when everything is done. You get 60 seconds to cancel.</p></article>
+    <article class="card rv" style="--d:120ms"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Updates itself, safely</h3><p>Volt checks this project's releases and installs updates in one click. Every update is signed, so a fake one is rejected.</p></article>
+  </div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Take a look</p><h2>Made to feel good to use.</h2>
+  <p class="sub">A live speed graph, a map of the pieces, and no clutter.</p></div>
+  <div class="tabs rv" role="tablist" aria-label="Screenshots" id="tabs"></div>
+  <div class="shot rv" id="shot"><div class="frames" id="frames"></div></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="fine center" style="text-align:center">Screenshots come from a test build with sample files.</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Get started</p><h2>Three steps, about two minutes.</h2></div>
+  <div class="steps">
+    <div class="step rv"><h3>Install Volt</h3><p>Download the installer and run it. Windows may say "unknown publisher" because Volt isn't code-signed yet: choose <b>More info</b>, then <b>Run anyway</b>.</p></div>
+    <div class="step rv" style="--d:80ms"><h3>Connect your browser</h3><p>Volt's first-run guide opens the extensions page and copies the folder path. Turn on <code>Developer mode</code>, click <code>Load unpacked</code>, paste. Done once.</p></div>
+    <div class="step rv" style="--d:160ms"><h3>Click a download</h3><p>Click any link and Volt asks where to save it. For torrents, drop the file in or click a magnet link. That's it.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+  <div class="faq rv">
+    <details><summary>Is it really free?</summary><p>Yes. No ads, no account, no paid tier. Volt is free to use.</p></details>
+    <details><summary>Windows says "unknown publisher". Is it safe?</summary><p>That warning appears because Volt isn't code-signed yet (a certificate costs money). The browser extension and download engine source are in the <a href="https://github.com/KrypticVX/Volt">GitHub repository</a>, and every update is signed with Volt's own key. Choose <b>More info → Run anyway</b>.</p></details>
+    <details><summary>Windows Firewall asked about Volt.</summary><p>Click <b>Allow</b>. Torrents need to accept incoming connections and are much slower if it is blocked.</p></details>
+    <details><summary>Does Volt collect my data?</summary><p>No telemetry, no accounts. Volt talks to the sites you download from, to GitHub (to check for updates and to get a list of public torrent trackers), and to the torrent network when you use torrents. See the <a href="privacy.html">privacy page</a>.</p></details>
+    <details><summary>A magnet link sits on "Getting torrent info".</summary><p>Volt has to find other people sharing that torrent first. Public trackers are added to speed this up, but a torrent with very few people sharing can still take a minute or more.</p></details>
+    <details><summary>Which videos can it save?</summary><p>Normal videos and streaming videos (.m3u8) that have an end. Live streams and protected (DRM) videos are not supported.</p></details>
+    <details><summary>Can I use it for anything I like?</summary><p>Only download things you have the right to download. Volt shows its terms of use on first run and in Settings.</p></details>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="band rv">
+    <h2>Ready when you are.</h2>
+    <p class="sub" style="margin:0 auto 26px">Free for Windows 10 and 11. Installs in seconds.</p>
+    <div class="cta"><a class="btn go dl" href="https://github.com/KrypticVX/Volt/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download Volt</a><a class="btn" href="https://github.com/KrypticVX/Volt/issues/new/choose">Report a bug or idea</a></div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 128 128" aria-hidden="true" style="width:26px;height:26px"><use href="#vbolt"/></svg>Volt</a>
+  <nav aria-label="Footer"><a href="https://github.com/KrypticVX/Volt">GitHub</a><a href="https://github.com/KrypticVX/Volt/releases">Releases</a><a href="https://github.com/KrypticVX/Volt/issues/new/choose">Issues</a><a href="privacy.html">Privacy</a></nav>
+  <small>© 2026 KrypticVX. The app, its name and artwork are all rights reserved. VoltCore is a modified build of aria2 under the GNU GPL v2, and Volt uses a small FFmpeg build under the LGPL; their licences and source are in the repository. Not affiliated with any other download manager.</small>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

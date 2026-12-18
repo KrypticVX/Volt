@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy: Volt</title>
+<meta name="description" content="What Volt does and does not do with your data.">
+<meta name="theme-color" content="#04080a">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 128 128" aria-hidden="true"><path d="M70 10 32 66h23l-9 18-13-1 32 33 32-33-23 1 23-43H73l13-25z" fill="#22ff88"/></svg>Volt</a>
+  <nav aria-label="Main"><a class="keep" href="index.html">Home</a></nav>
+  <a class="btn go" href="https://github.com/KrypticVX/Volt/releases/latest">Download</a>
+</div></header>
+<main class="wrap"><div class="doc">
+  <p class="eyebrow">Privacy</p>
+  <h1>Volt does not track you.</h1>
+  <p>Last updated: December 2026.</p>
+
+  <h2>The short version</h2>
+  <p>Volt has no accounts, no ads and no analytics. It does not send your downloads, links, file names or settings to the developer or to anyone else.</p>
+
+  <h2>What stays on your PC</h2>
+  <ul>
+    <li>Your download list, history and settings.</li>
+    <li>A private key that lets the Volt browser extension talk to the Volt app. It never leaves your computer; the app and the extension talk to each other only through <code>127.0.0.1</code>.</li>
+    <li>Log files (<code>volt.log</code> and <code>engine.log</code> in <code>%APPDATA%\Volt</code>). They stay on your PC. You can send them if you report a bug, and you choose whether to.</li>
+  </ul>
+
+  <h2>Where Volt connects</h2>
+  <ul>
+    <li><b>The sites you download from.</b> Volt sends the requests you ask for, and, for downloads started in your browser, the same cookies and headers the browser used, so logged-in downloads work.</li>
+    <li><b>GitHub.</b> To check for a new version (<code>github.com/KrypticVX/Volt/releases</code>) and to refresh a list of public torrent trackers. GitHub sees your IP address, as any website you visit does.</li>
+    <li><b>The torrent network</b>, only when you use torrents. Other people sharing the same torrent can see your IP address. That is how torrents work.</li>
+  </ul>
+
+  <h2>The browser extension</h2>
+  <p>The extension looks at the downloads and video links on the pages you visit so it can offer them to Volt, and passes them to the Volt app on your own PC. It sends nothing to the developer or to any analytics or third-party service. To check whether a link is a video stream it may fetch that link from the same site, just as the page itself would.</p>
+
+  <h2>This website</h2>
+  <p>This site sets no cookies and has no analytics. When it loads, your browser asks GitHub for the latest version number so the download button can point at it. The site is hosted by GitHub Pages, which may keep ordinary server logs.</p>
+
+  <h2>Questions</h2>
+  <p>Open an <a href="https://github.com/KrypticVX/Volt/issues/new/choose">issue</a> on GitHub.</p>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="index.html">Volt</a><nav aria-label="Footer"><a href="index.html">Home</a><a href="https://github.com/KrypticVX/Volt">GitHub</a></nav><small>© 2026 KrypticVX.</small></div></footer>
+</body>
+</html>
