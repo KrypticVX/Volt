@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.12.0
+- Stream (m3u8) downloads now survive closing Volt: they come back paused and carry on where they stopped
+- Torrents: choose which files to download before it starts (a setting turns this off)
+- Select several downloads (click, Ctrl-click, Shift-click, Ctrl+A) and pause, resume, copy links or remove them together
+- Right-click menu on every download, with a speed limit for just that download
+- Warning when you add a link you already have
+- New setting: when a download finishes, show it in its folder or open it (programs and scripts are never opened)
+- Cleaner settings layout, smoother list and dialog animations, and small fixes
+- New screenshots and a better README, CONTRIBUTING and SECURITY pages in the repository
+
 ## 5.11.0
 - Faster torrents and magnet links: public trackers added automatically (refreshed every few days), more peers, a saved DHT table so magnets start quicker
 - Magnet links show 'Getting torrent info' with the real name instead of [METADATA]

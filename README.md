@@ -4,10 +4,15 @@
 
 <h1 align="center">Volt</h1>
 <p align="center"><b>A free, fast download manager for Windows.</b><br>
-Up to 64 connections per file, a browser extension that connects by itself, and a window that stays out of your way.</p>
+Up to 64 connections per file, torrents, streaming videos, a browser extension that connects by itself, and a window that stays out of your way.</p>
 
 <p align="center">
   <a href="../../releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-Volt%20for%20Windows-22ff88?style=for-the-badge&labelColor=0b1a14"></a>
+</p>
+<p align="center">
+  <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/KrypticVX/Volt?color=22ff88&labelColor=0b1a14"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/Windows-10%20%7C%2011-22ff88?labelColor=0b1a14">
+  <a href="../../issues/new/choose"><img alt="Issues" src="https://img.shields.io/github/issues/KrypticVX/Volt?color=22ff88&labelColor=0b1a14"></a>
 </p>
 
 <p align="center"><img src="assets/main.png" alt="Volt main window" width="860"></p>
@@ -16,10 +21,12 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
 
 - **Fast on purpose.** VoltCore, the download engine, opens up to **64 connections** per file and has **dynamic segmentation**: when a connection goes quiet near the end of a download, idle connections help finish its piece, so the last 1% doesn't drag.
 - **Catches downloads from your browser.** Click a link and Volt's window opens before the browser starts its own copy. The extension pairs with the app by itself, no keys to copy.
-- **Video grabber.** A small Download button appears over videos on the page. Plain video files and **streaming videos (.m3u8)** both work: Volt downloads the pieces in parallel, unlocks encrypted ones, and saves one `.mp4` file. You choose the quality in the start dialog.
-- **Torrents.** Open `.torrent` files and magnet links (drag a file in, use *Torrent file...*, or click a magnet link in your browser). Pick whether Volt shares back after the download in Settings.
+- **Video grabber.** A small Download button appears over videos on the page. Plain video files and **streaming videos (.m3u8)** both work: Volt downloads the pieces in parallel, unlocks encrypted ones, and saves one `.mp4` file. You choose the quality in the start dialog. If you close Volt halfway, the video waits for you and carries on where it stopped.
+- **Torrents and magnet links.** Open `.torrent` files and magnet links (drag a file in, use *Torrent file...*, or click a magnet link in your browser). Volt shows the files inside and lets you **tick only what you want**. Public trackers are added automatically, so magnets find peers faster.
+- **Select several at once.** Click, Ctrl-click or Shift-click downloads, then pause, resume, copy links or remove them together. Right-click any download for a menu, including a **speed limit for just that one**.
 - **Keeps your session.** Cookies, referrer and headers your browser used are sent along, so logged-in and hotlink-protected downloads work.
-- **Recovers by itself.** Dropped connections are retried, failed downloads resume, and the engine restarts if it ever stops.
+- **Recovers by itself.** Dropped connections are retried, failed downloads resume, and the engine restarts if it ever stops. Errors are explained in plain words.
+- **Warns about duplicates.** Adding a link you already have shows a notice before it makes a second copy.
 - **Verify your files.** Paste a SHA-256, SHA-512, SHA-1 or MD5 when you start a download and Volt checks it when it finishes. A Verify button on finished downloads hashes any file.
 - **Updates itself.** Volt checks this repository for new releases and installs them with one click. Updates are signed, so a fake one is rejected.
 - **Schedule.** Only download at chosen hours (overnight, say), and sleep or shut down the PC when everything is finished.
@@ -31,6 +38,12 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
   &nbsp;
   <img src="assets/progress.png" width="420" alt="Progress window">
 </p>
+<p align="center">
+  <img src="assets/torrent-files.png" width="420" alt="Choosing files inside a torrent">
+  &nbsp;
+  <img src="assets/select-and-menu.png" width="420" alt="Selecting several downloads and the right-click menu">
+</p>
+<p align="center"><sub>Screenshots are from a test build with sample files. Your colours and fonts may differ slightly on Windows.</sub></p>
 
 ## Install
 
@@ -40,11 +53,29 @@ Up to 64 connections per file, a browser extension that connects by itself, and 
 
 Windows 10 or 11, 64-bit. Volt uses WebView2, which is already part of Windows 11 and recent Windows 10.
 
+## Questions
+
+**Windows says "unknown publisher". Is it safe?**
+Volt isn't code-signed yet (a certificate costs money). That is why SmartScreen warns. You can read the extension and engine source in this repository, and every update is signed with Volt's own key.
+
+**Windows Firewall asked about Volt.**
+Click **Allow**. Torrents need to accept incoming connections, and they are much slower if it is blocked.
+
+**A magnet link takes a while at "Getting torrent info".**
+Volt has to find other people sharing that torrent first. Public trackers are added to help, but a torrent with very few people sharing can still take a minute or more.
+
+**Where are my files?**
+In your Downloads folder, sorted into Video, Music, Documents and so on. Change it with *Download folder...* in the sidebar.
+
+**Something went wrong.**
+Open an [issue](../../issues/new/choose) and attach `%APPDATA%\Volt\volt.log` and `engine.log`.
+
 ## Good to know
 
 - Volt can repeat plain downloads (GET requests). Files a site generates on the fly after a form submit, or one-time links, stay with your browser.
 - Streaming videos: only normal `.m3u8` (HLS) videos that have an end. Live streams, DASH (`.mpd`) and protected (DRM) videos are not supported.
-- There is no telemetry. Volt talks only to the sites you download from.
+- "Open it" after a download only applies to safe file types. Programs and scripts are shown in their folder, never started by themselves.
+- There is no telemetry. Volt talks only to the sites you download from, GitHub (for updates and a list of public torrent trackers) and the torrent network when you use torrents.
 
 ## What's in this repository
 
@@ -58,8 +89,8 @@ VoltCore is a modified build of [aria2](https://aria2.github.io/) 1.37.0 and is 
 
 ## Terms
 
-Volt is free to use. The app, its name and its artwork are © 2026 KrypticVX, all rights reserved. See the terms shown in the installer. Third-party parts keep their own licences.
+Volt is free to use. The app, its name and its artwork are © 2026 KrypticVX, all rights reserved. See the terms shown in the installer and in *Settings → Terms of use*. Third-party parts keep their own licences. Only download things you have the right to download.
 
 ## Bugs and ideas
 
-Open an [issue](../../issues/new/choose). If a download misbehaves, attach `%APPDATA%\Volt\volt.log` and `engine.log`.
+Open an [issue](../../issues/new/choose). See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help.
