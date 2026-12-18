@@ -9,6 +9,7 @@ Up to 64 connections per file, torrents, streaming videos, a browser extension t
 <p align="center">
   <a href="../../releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-Volt%20for%20Windows-22ff88?style=for-the-badge&labelColor=0b1a14"></a>
 </p>
+<p align="center"><a href="https://krypticvx.github.io/Volt/">Website</a> &nbsp;·&nbsp; <a href="https://krypticvx.github.io/Volt/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="../../issues/new/choose">Report a bug</a></p>
 <p align="center">
   <a href="../../releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/KrypticVX/Volt?color=22ff88&labelColor=0b1a14"></a>
   <img alt="Platform" src="https://img.shields.io/badge/Windows-10%20%7C%2011-22ff88?labelColor=0b1a14">
