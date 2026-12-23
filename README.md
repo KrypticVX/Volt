@@ -23,6 +23,7 @@ Up to 64 connections per file, torrents, streaming videos, a browser extension t
 - **Fast on purpose.** VoltCore, the download engine, opens up to **64 connections** per file and has **dynamic segmentation**: when a connection goes quiet near the end of a download, idle connections help finish its piece, so the last 1% doesn't drag.
 - **Catches downloads from your browser.** Click a link and Volt's window opens before the browser starts its own copy. The extension pairs with the app by itself, no keys to copy.
 - **Video grabber.** A small Download button appears over videos on the page. Plain video files and **streaming videos (.m3u8)** both work: Volt downloads the pieces in parallel, unlocks encrypted ones, and saves one `.mp4` file. You choose the quality in the start dialog. If you close Volt halfway, the video waits for you and carries on where it stopped.
+- **YouTube and other video sites.** Paste the link and pick **MP4 or MP3**, the **resolution** or the **audio quality** (96 to 320 kbps). Works with YouTube, Vimeo, SoundCloud, TikTok, X, Reddit, Twitch and more. Progress, pause and resume work like any other download.
 - **Torrents and magnet links.** Open `.torrent` files and magnet links (drag a file in, use *Torrent file...*, or click a magnet link in your browser). Volt shows the files inside and lets you **tick only what you want**. Public trackers are added automatically, so magnets find peers faster.
 - **Select several at once.** Click, Ctrl-click or Shift-click downloads, then pause, resume, copy links or remove them together. Right-click any download for a menu, including a **speed limit for just that one**.
 - **Keeps your session.** Cookies, referrer and headers your browser used are sent along, so logged-in and hotlink-protected downloads work.
@@ -65,6 +66,12 @@ Click **Allow**. Torrents need to accept incoming connections, and they are much
 **A magnet link takes a while at "Getting torrent info".**
 Volt has to find other people sharing that torrent first. Public trackers are added to help, but a torrent with very few people sharing can still take a minute or more.
 
+**Volt asks to download "audio converter" or a video helper.**
+Video sites use the open-source tool [yt-dlp](https://github.com/yt-dlp/yt-dlp), which Volt fetches from GitHub the first time you use it (it is not part of the installer). MP3 and MKV also need FFmpeg, a one-time download of about 180 MB. MP4 and M4A do not. Some antivirus programs dislike yt-dlp because it is a command-line tool that downloads files; that is a false alarm, and you can read its source on GitHub.
+
+**A YouTube video says it wants proof I am not a bot.**
+In the start dialog open *More options* and choose the browser you are signed in to YouTube with. If a site stops working, try *Settings → Video sites → Update*.
+
 **Where are my files?**
 In your Downloads folder, sorted into Video, Music, Documents and so on. Change it with *Download folder...* in the sidebar.
 
@@ -74,9 +81,10 @@ Open an [issue](../../issues/new/choose) and attach `%APPDATA%\Volt\volt.log` an
 ## Good to know
 
 - Volt can repeat plain downloads (GET requests). Files a site generates on the fly after a form submit, or one-time links, stay with your browser.
+- Video sites: single videos only (no playlists or channels yet). Live streams that are still running, and DRM-protected videos, are not supported. Only download what you have the right to; some sites' terms forbid it.
 - Streaming videos: only normal `.m3u8` (HLS) videos that have an end. Live streams, DASH (`.mpd`) and protected (DRM) videos are not supported.
 - "Open it" after a download only applies to safe file types. Programs and scripts are shown in their folder, never started by themselves.
-- There is no telemetry. Volt talks only to the sites you download from, GitHub (for updates and a list of public torrent trackers) and the torrent network when you use torrents.
+- There is no telemetry. Volt talks only to the sites you download from, GitHub (for updates, a list of public torrent trackers, and the video helper yt-dlp and FFmpeg the first time you use them) and the torrent network when you use torrents.
 
 ## What's in this repository
 

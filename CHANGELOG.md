@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.13.0
+- YouTube and other video sites: paste the link and Volt asks MP4 or MP3, the resolution or audio quality (96 to 320 kbps), then downloads it with live progress, pause and resume
+- Works with YouTube (videos, Shorts, live replays), Vimeo, SoundCloud, TikTok, X, Reddit, Twitch, Dailymotion, Facebook, Instagram, Bilibili and more. Playlists are not supported yet
+- Also MKV (any codec) and M4A (original audio, no conversion), optional cover art for MP3, and a way to use your browser's sign-in for age-restricted or members-only videos
+- The video helper (yt-dlp) is fetched from GitHub the first time you use it and keeps itself up to date; Settings has a button to update it by hand. MP3 and MKV need FFmpeg, a one-time download of about 180 MB that Volt offers when you first pick them
+- Files get readable names (the video title), and sort into your Video or Music folder as usual
+- Pasting several video links at once adds them all as best-quality MP4
+- Terms of use mention the video helper
+
 ## 5.12.0
 - Stream (m3u8) downloads now survive closing Volt: they come back paused and carry on where they stopped
 - Torrents: choose which files to download before it starts (a setting turns this off)
