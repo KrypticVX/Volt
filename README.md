@@ -24,6 +24,8 @@ Up to 64 connections per file, torrents, streaming videos, a browser extension t
 - **Catches downloads from your browser.** Click a link and Volt's window opens before the browser starts its own copy. The extension pairs with the app by itself, no keys to copy.
 - **Video grabber.** A small Download button appears over videos on the page. Plain video files and **streaming videos (.m3u8)** both work: Volt downloads the pieces in parallel, unlocks encrypted ones, and saves one `.mp4` file. You choose the quality in the start dialog. If you close Volt halfway, the video waits for you and carries on where it stopped.
 - **YouTube and other video sites.** Paste the link and pick **MP4 or MP3**, the **resolution** or the **audio quality** (96 to 320 kbps). Works with YouTube, Vimeo, SoundCloud, TikTok, X, Reddit, Twitch and more. Progress, pause and resume work like any other download.
+- **Playlists and live streams.** Grab a whole playlist in one go, or record a live stream and stop when you like.
+- **Catches copied links**, and comes in dark and light.
 - **Torrents and magnet links.** Open `.torrent` files and magnet links (drag a file in, use *Torrent file...*, or click a magnet link in your browser). Volt shows the files inside and lets you **tick only what you want**. Public trackers are added automatically, so magnets find peers faster.
 - **Select several at once.** Click, Ctrl-click or Shift-click downloads, then pause, resume, copy links or remove them together. Right-click any download for a menu, including a **speed limit for just that one**.
 - **Keeps your session.** Cookies, referrer and headers your browser used are sent along, so logged-in and hotlink-protected downloads work.
@@ -81,8 +83,8 @@ Open an [issue](../../issues/new/choose) and attach `%APPDATA%\Volt\volt.log` an
 ## Good to know
 
 - Volt can repeat plain downloads (GET requests). Files a site generates on the fly after a form submit, or one-time links, stay with your browser.
-- Video sites: single videos only (no playlists or channels yet). Live streams that are still running, and DRM-protected videos, are not supported. Only download what you have the right to; some sites' terms forbid it.
-- Streaming videos: only normal `.m3u8` (HLS) videos that have an end. Live streams, DASH (`.mpd`) and protected (DRM) videos are not supported.
+- Video sites: playlists are limited to the first 500 videos; whole channels are not supported. DRM-protected videos are not supported. Only download what you have the right to; some sites' terms forbid it.
+- Streaming videos: `.m3u8` (HLS) and `.mpd` (DASH). Live streams are recorded from the moment you add them. Protected (DRM) videos are not supported.
 - "Open it" after a download only applies to safe file types. Programs and scripts are shown in their folder, never started by themselves.
 - There is no telemetry. Volt talks only to the sites you download from, GitHub (for updates, a list of public torrent trackers, and the video helper yt-dlp and FFmpeg the first time you use them) and the torrent network when you use torrents.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.14.0
+- Playlists: paste a YouTube playlist or SoundCloud set, tick what you want, pick MP4, MP3 or M4A once. Optional folder and numbering; three download at a time
+- Live streams can now be recorded. Recording starts when you add the link; press "Stop and save" when you have enough
+- DASH (.mpd) videos are supported
+- Catch copied links: copy a file or video link and Volt asks whether to download it (can be turned off in Settings)
+- Light theme
+- Fixed: downloads with the same video title could overwrite each other when added together
+- Respects the Windows "reduce animations" setting
+
 ## 5.13.0
 - YouTube and other video sites: paste the link and Volt asks MP4 or MP3, the resolution or audio quality (96 to 320 kbps), then downloads it with live progress, pause and resume
 - Works with YouTube (videos, Shorts, live replays), Vimeo, SoundCloud, TikTok, X, Reddit, Twitch, Dailymotion, Facebook, Instagram, Bilibili and more. Playlists are not supported yet
